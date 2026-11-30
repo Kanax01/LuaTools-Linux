@@ -74,6 +74,10 @@ public partial class LaunchOptionsViewModel : ObservableObject
 {
     private readonly LaunchOptionsService _launch;
     private readonly ToastService _toast;
+    private readonly OfflineModeService? _offline;
+
+    /// <summary>Suppresses the change handler while the toggle is being populated from disk.</summary>
+    private bool _loadingOffline;
 
     private LaunchState? _state;
 
@@ -127,11 +131,53 @@ public partial class LaunchOptionsViewModel : ObservableObject
     /// <summary>Set by the view so the dialog can close itself.</summary>
     public Action<bool>? CloseWith { get; set; }
 
-    public LaunchOptionsViewModel(LaunchOptionsService launch, ToastService toast)
+    /// <summary>
+    /// Runs this game with no network access: its Steam launch options gain
+    /// <c>unshare --net -- %command%</c>, which puts it in its own network namespace. Per game, because
+    /// this is the app's own LaunchOptions field, and reversible by clearing the toggle.
+    /// </summary>
+    [ObservableProperty] private bool _offlineMode;
+
+    public LaunchOptionsViewModel(LaunchOptionsService launch, ToastService toast, OfflineModeService? offline = null)
     {
         _launch = launch;
         _toast = toast;
+        _offline = offline;
         Entries.CollectionChanged += OnEntriesChanged;
+    }
+
+    /// <summary>Changing the toggle rewrites the app's launch options, which means closing Steam first.</summary>
+    partial void OnOfflineModeChanged(bool value)
+    {
+        if (_loadingOffline || _offline is null) return;
+        _ = SetOfflineAsync(value);
+    }
+
+    private async Task SetOfflineAsync(bool enabled)
+    {
+        string title = Resources.Strings.Launch_Offline_Title;
+        bool proceed = await Platform.ConfirmAsync(
+            title,
+            enabled ? Resources.Strings.Launch_Offline_On_Body : Resources.Strings.Launch_Offline_Off_Body);
+        if (!proceed)
+        {
+            _loadingOffline = true;
+            OfflineMode = !enabled;
+            _loadingOffline = false;
+            return;
+        }
+
+        bool ok = await Task.Run(() => _offline!.SetEnabled(AppId, enabled));
+        _toast.Show(title, ok
+            ? (enabled ? Resources.Strings.Launch_Offline_On : Resources.Strings.Launch_Offline_Off)
+            : Resources.Strings.Launch_Offline_Failed, error: !ok);
+
+        if (!ok)
+        {
+            _loadingOffline = true;
+            OfflineMode = !enabled;
+            _loadingOffline = false;
+        }
     }
 
     /// <summary>
@@ -185,6 +231,13 @@ public partial class LaunchOptionsViewModel : ObservableObject
 
             _state = state;
             OnPropertyChanged(nameof(CanSave));
+
+            if (_offline is not null)
+            {
+                _loadingOffline = true;
+                OfflineMode = _offline.IsEnabled(appId);
+                _loadingOffline = false;
+            }
             InstallPath = state.InstallDir;
             IsModded = state.IsModded;
 

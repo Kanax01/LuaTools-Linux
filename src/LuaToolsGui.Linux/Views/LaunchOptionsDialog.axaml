@@ -16,6 +16,13 @@
             <TextBlock FontSize="17" FontWeight="Bold" Text="{Binding GameName}"
                        TextTrimming="CharacterEllipsis" />
             <TextBlock Margin="0,2,0,0" Classes="tiny" Text="{Binding AppId}" />
+
+            <!-- Per-game network isolation. Lives here because this is the app's own launch config,
+                 which is also where the %command% wrapper goes. -->
+            <CheckBox Margin="0,10,0,0" IsChecked="{Binding OfflineMode, Mode=TwoWay}"
+                      Content="{x:Static res:Strings.Launch_Offline_Label}" />
+            <TextBlock Margin="26,2,0,0" Classes="tiny" TextWrapping="Wrap"
+                       Text="{x:Static res:Strings.Launch_Offline_Hint}" />
         </StackPanel>
 
         <!-- Loading (indexing the appinfo cache takes a couple of seconds) -->

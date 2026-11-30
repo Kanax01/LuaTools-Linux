@@ -109,6 +109,8 @@ public partial class App : Application
                 // without it Steam has an ownership ticket but no library entry. Self-heals the cache path.
                 services.AddSingleton<AppInfoCacheRepairService>();
                 services.AddHostedService(sp => sp.GetRequiredService<AppInfoCacheRepairService>());
+                // Per-game offline mode: a compat tool that runs Proton in a network namespace.
+                services.AddSingleton<OfflineModeService>();
                 // Licences every lua on disk, not just the ones added through the store-page route.
                 services.AddHostedService<LuaLicenseService>();
                 // And mounts them: licence, download, appmanifest, keys — every lua, no manual step.

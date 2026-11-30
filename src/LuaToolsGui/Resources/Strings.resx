@@ -662,4 +662,12 @@ Cancel - keep downloading</value></data>
   <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>No decryption key in Lua for depot {0}.</value></data>
   <data name="Builds_Select_SharedHint" xml:space="preserve"><value>Shared runtime — usually already installed. Tick to download anyway.</value></data>
   <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>Remove all {0} entries from the download history? Downloaded files are not affected.</value></data>
+  <data name="Launch_Offline_Title" xml:space="preserve"><value>Offline mode</value></data>
+  <data name="Launch_Offline_Label" xml:space="preserve"><value>Run offline — block this game's network access</value></data>
+  <data name="Launch_Offline_Hint" xml:space="preserve"><value>Restarts Steam. The game runs in its own network namespace, so it can reach only localhost — no servers, no telemetry, no LAN.</value></data>
+  <data name="Launch_Offline_On_Body" xml:space="preserve"><value>Restart Steam and run this game with no network access?</value></data>
+  <data name="Launch_Offline_Off_Body" xml:space="preserve"><value>Restart Steam and give this game network access again?</value></data>
+  <data name="Launch_Offline_On" xml:space="preserve"><value>Offline mode is on. Steam was restarted.</value></data>
+  <data name="Launch_Offline_Off" xml:space="preserve"><value>Offline mode is off. Steam was restarted.</value></data>
+  <data name="Launch_Offline_Failed" xml:space="preserve"><value>Could not change offline mode.</value></data>
 </root>

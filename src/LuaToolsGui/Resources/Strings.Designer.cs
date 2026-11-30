@@ -466,6 +466,14 @@ public static class Strings
     // ── Launch options ── (English-only for now)
     public static string Manage_Action_LaunchOptions => Get(nameof(Manage_Action_LaunchOptions));
     public static string Launch_Title => Get(nameof(Launch_Title));
+    public static string Launch_Offline_Title => Get(nameof(Launch_Offline_Title));
+    public static string Launch_Offline_Label => Get(nameof(Launch_Offline_Label));
+    public static string Launch_Offline_Hint => Get(nameof(Launch_Offline_Hint));
+    public static string Launch_Offline_On_Body => Get(nameof(Launch_Offline_On_Body));
+    public static string Launch_Offline_Off_Body => Get(nameof(Launch_Offline_Off_Body));
+    public static string Launch_Offline_On => Get(nameof(Launch_Offline_On));
+    public static string Launch_Offline_Off => Get(nameof(Launch_Offline_Off));
+    public static string Launch_Offline_Failed => Get(nameof(Launch_Offline_Failed));
     public static string Launch_Loading => Get(nameof(Launch_Loading));
     public static string Launch_NotFound => Get(nameof(Launch_NotFound));
     public static string Launch_UnsupportedFormat => Get(nameof(Launch_UnsupportedFormat));
